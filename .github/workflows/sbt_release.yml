@@ -6,6 +6,10 @@ on:
         required: false
         type: string
         description: The name of the library to publish
+      sbt-project:
+        required: false
+        type: string
+        description: The sbt project ID to release; omit to release the default project
     secrets:
       WORKFLOW_PAT:
         required: true
@@ -44,11 +48,16 @@ jobs:
           git remote set-url origin https://x-access-token:${WORKFLOW_PAT}@github.com/${{ github.repository }}.git
           git checkout -b "$BRANCH_NAME"
           git push -u origin "$BRANCH_NAME"
-          sbt 'release with-defaults'
+          if [[ -n "$SBT_PROJECT" ]]; then
+            sbt ";project $SBT_PROJECT;release with-defaults"
+          else
+            sbt 'release with-defaults'
+          fi
         env:
           SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
           WORKFLOW_PAT: ${{ secrets.WORKFLOW_PAT }}
+          SBT_PROJECT: ${{ inputs.sbt-project }}
       - name: Create Pull Request
         run: gh pr create --fill --label 'Version bump'
         env:
