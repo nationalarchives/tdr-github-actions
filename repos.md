@@ -4,7 +4,6 @@
 - nationalarchives/tdr-auth-server:scala-steward-dependencies
 - nationalarchives/tdr-auth-utils:scala-steward-dependencies
 - nationalarchives/tdr-aws-utils:scala-steward-dependencies
-- nationalarchives/tdr-backend-checks-utils:scala-steward-dependencies
 - nationalarchives/tdr-common-utils:scala-steward-dependencies
 - nationalarchives/tdr-consignment-api:scala-steward-dependencies
 - nationalarchives/tdr-consignment-api-data:scala-steward-dependencies
